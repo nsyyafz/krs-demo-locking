@@ -1,0 +1,69 @@
+=========================================
+  PROTOTIPE DEMO LOCKING - KRS SUBMISSION
+  Kelompok 8 TI-C1 UNAIR
+=========================================
+
+[1/4] Memastikan PostgreSQL berjalan...
+ Container krs-demo-pg Running 
+
+[2/4] Menunggu PostgreSQL siap...
+       PostgreSQL siap.
+
+[3/4] Menjalankan mode NAIVE (tanpa lock)...
+
+========================================
+  MODE NAIVE (TANPA LOCK)
+  Kelompok 8 TI-C1 UNAIR
+========================================
+Kelas target     : C001 (Basis Data)
+Kuota awal       : 30
+Simulasi         : 100 goroutine submit bersamaan
+Mekanisme        : SELECT + INSERT + UPDATE tanpa lock
+
+--------- RINGKASAN EKSEKUSI ---------
+Durasi eksekusi       : 1.204078s
+Goroutine sukses      : 37
+Goroutine gagal       : 63
+
+--------- STATE DATABASE -------------
+Kuota akhir di tabel  : -7
+Enrollment tercatat   : 37
+
+>> OVER-BOOKING TERDETEKSI <<
+   Tercatat 37 enrollment > kuota 30
+   Pelanggaran kuota: 7 entri melebihi batas
+   Integritas GAGAL
+======================================
+
+
+[4/4] Menjalankan mode LOCKED (SELECT FOR UPDATE)...
+
+========================================
+  MODE LOCKED (SELECT FOR UPDATE)
+  Kelompok 8 TI-C1 UNAIR
+========================================
+Kelas target     : C001 (Basis Data)
+Kuota awal       : 30
+Simulasi         : 100 goroutine submit bersamaan
+Mekanisme        : BEGIN + SELECT FOR UPDATE + INSERT + COMMIT
+
+--------- RINGKASAN EKSEKUSI ---------
+Durasi eksekusi         : 1.2314681s
+Goroutine sukses        : 30
+Goroutine kuota habis   : 70
+Goroutine error         : 0
+
+--------- STATE DATABASE -------------
+Kuota akhir di tabel    : 0
+Enrollment tercatat     : 30
+
+>> INTEGRITAS TERJAGA <<
+   Persis 30 enrollment sesuai kuota kelas.
+   70 submit sisanya ditolak dengan reason: kuota habis.
+======================================
+
+=========================================
+  SELESAI
+=========================================
+Catatan: screenshot kedua output di atas
+untuk dilampirkan pada Lampiran C makalah.

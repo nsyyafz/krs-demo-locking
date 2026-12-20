@@ -1,0 +1,26 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+
+# Docker volumes (jangan di-commit)
+pgdata/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Screenshots lokal (opsional, bisa dihapus baris ini kalau mau commit)
+screenshots/*.png
+screenshots/*.jpg
+!screenshots/.gitkeep
